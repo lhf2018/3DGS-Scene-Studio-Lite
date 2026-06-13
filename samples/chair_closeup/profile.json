@@ -1,0 +1,6 @@
+{
+  "id": "chair_closeup",
+  "name": "椅子特写样例（100 张）",
+  "image_count": 100,
+  "file_stem_format": "frame_{index:05d}"
+}

@@ -1,0 +1,60 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3DGS Scene Studio Lite</title>
+    <link rel="stylesheet" href="/app/styles.css?v=20260614a" />
+  </head>
+  <body>
+    <main class="shell">
+      <section id="uploadView" class="card">
+        <h1>3DGS Scene Studio Lite</h1>
+        <p class="sub">上传 3–200 张 JPG/PNG，服务器自动排队训练。椅子样例包只需上传图片。</p>
+        <label id="dropZone" class="dropzone">
+          <input id="fileInput" type="file" accept=".jpg,.jpeg,.png,image/*,.json" multiple hidden />
+          <span>拖入或选择 JPG/PNG（椅子样例只需 100 张图，无需 transforms.json）</span>
+        </label>
+        <p id="selectedSummary" class="hint">No files selected</p>
+        <div id="selectedPreview" class="preview hidden"></div>
+        <div class="meta">
+          <span id="fileCount">Selected 0</span>
+          <button id="startBtn" disabled>Start Training</button>
+        </div>
+      </section>
+
+      <section id="progressView" class="card hidden">
+        <h2>Task Progress</h2>
+        <p id="taskIdLabel"></p>
+        <p id="uploadLabel">Upload: 0%</p>
+        <p id="statusLabel">Status: pending</p>
+        <p id="detailLabel">In queue...</p>
+      </section>
+
+      <section id="viewerView" class="card hidden">
+        <div class="toolbar">
+          <select id="filterSelect">
+            <option value="none">Default</option>
+            <option value="apocalypse">Cold Tone</option>
+            <option value="warm">Warm Tone</option>
+            <option value="bw">B/W Contrast</option>
+          </select>
+          <button id="copyLinkBtn">Copy Share Link</button>
+          <a id="downloadBtn" href="#" download>Download .ply</a>
+        </div>
+        <div id="viewerWrap"></div>
+        <p id="renderStatus" class="viewer-status hidden"></p>
+        <p id="viewerError" class="viewer-error hidden"></p>
+      </section>
+    </main>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/app/vendor/three.module.js?v=20260614a"
+        }
+      }
+    </script>
+    <script type="module" src="/app/app.js?v=20260614c"></script>
+  </body>
+</html>

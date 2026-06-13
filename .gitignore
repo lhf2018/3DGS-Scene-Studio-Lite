@@ -1,0 +1,50 @@
+# =============================================================================
+# 3DGS Scene Studio Lite — Git 忽略清单
+# 与 README「文件与路径说明」对应；仅提交源码与小体积配置。
+# =============================================================================
+
+# --- 本地环境（机器路径，勿提交） ---
+.env
+
+# --- Python 虚拟环境与字节码（~5–6 GB，本地 pip 重建） ---
+.venv/
+.venv1/
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+
+# --- IDE ---
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# --- 勿放入仓库的工具安装包 / wheels ---
+tools/
+
+# --- 运行时数据目录（训练上传、中间结果、模型、日志、缓存） ---
+data/
+data/uploads/
+data/output/
+data/logs/
+data/cache/
+data/static/models/
+data/*.log
+data/server_stdout.log
+data/server_stderr.log
+data/tmp_*
+data/verify_*.png
+data/*.png
+
+# --- 根目录临时日志 ---
+*.log
+
+# --- 操作系统 ---
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# --- 说明：以下路径在仓库外，不在 Git 管理范围内 ---
+# G:\测试中\               样例图片下载目录（download_sample_images.py）
+# Nerfstudio 源码目录      若单独 clone，勿复制进本仓库
